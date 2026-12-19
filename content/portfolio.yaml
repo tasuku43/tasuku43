@@ -35,6 +35,10 @@ articles:
     url: https://zenn.dev/tasteck/articles/827af3cbe31a5b
     publisher: Zenn
     date: 2026年4月
+  - title: チケット／作業場／cmuxを1:1対応させて、並行タスクを迷わない状態にするCLI「kra」
+    url: https://zenn.dev/tasteck/articles/59f56f67aa5584
+    publisher: Zenn
+    date: 2026年3月
   - title: Claude Code のためのコンテキスト設計で実現した Helmfile README の大量生成
     url: https://creators-note.chatwork.com/entry/2025/12/22/000000_1
     publisher: kubell Creator's Note

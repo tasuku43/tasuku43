@@ -1,8 +1,8 @@
 <article id="resume">
-  {{ hero('01 / RESUME', '職務経歴書', r.englishName | upper) }}
+  {{ hero('01　/　RESUME', '職務経歴書', r.englishName | upper) }}
   {% call section('info', '基本情報') %}
     <ul>
-      <li><strong>氏名</strong>{{ r.name }}</li>
+      <li><strong>氏名</strong><span>{{ r.name }}</span></li>
       <li><strong>SNS</strong>
         <ul>
           {% for profile in r.profiles %}

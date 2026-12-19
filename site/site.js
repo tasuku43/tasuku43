@@ -20,9 +20,16 @@ system.addEventListener('change', applyTheme);
 
 const search = document.querySelector('.search');
 const input = search.querySelector('input');
+const clearSearch = search.querySelector('button');
+clearSearch.onclick = () => {
+  input.value = '';
+  input.dispatchEvent(new Event('input'));
+  input.focus();
+};
 const items = document.querySelectorAll('#articles li, #talks li');
 function filter() {
   const term = input.value.trim().toLowerCase();
+  clearSearch.hidden = !term;
   let count = 0;
   for (const item of items) {
     item.hidden = !item.textContent.toLowerCase().includes(term);
@@ -58,3 +65,16 @@ addEventListener('scroll', progress, {passive: true});
 addEventListener('resize', progress);
 input.addEventListener('input', progress);
 updatePage();
+
+// Play the chart once, when the reader reaches it.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    }
+  });
+  document.querySelectorAll('.chart').forEach(chart => observer.observe(chart));
+}

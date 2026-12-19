@@ -1,19 +1,16 @@
 name: Profile Pages
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
-    tags:
-      - '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'
-      - '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].[0-9]+'
 
 permissions:
   contents: read
 
 jobs:
   build:
-    if: github.event_name != 'push' || !github.event.deleted
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -23,26 +20,30 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify release date and record build details
-        if: github.event_name == 'push' && github.ref_type == 'tag'
+        if: github.ref_type == 'tag'
         run: |
+          [[ "$GITHUB_REF_NAME" =~ ^[0-9]{8}(\.[0-9]+)?$ ]]
           python -c 'import datetime, os; datetime.datetime.strptime(os.environ["GITHUB_REF_NAME"].split(".")[0], "%Y%m%d")'
           {
             echo "Tag: $GITHUB_REF_NAME"
             echo
             echo "Commit: $(git rev-parse HEAD)"
             echo
-            echo "Build: $GITHUB_RUN_NUMBER (attempt $GITHUB_RUN_ATTEMPT)"
+            echo "Pages build: $GITHUB_RUN_NUMBER (attempt $GITHUB_RUN_ATTEMPT)"
           } >> "$GITHUB_STEP_SUMMARY"
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest
+      - run: python build.py
+        if: github.ref_type != 'tag'
       - run: python build.py --check
+        if: github.ref_type == 'tag'
       - uses: actions/upload-pages-artifact@v4
-        if: github.event_name == 'push' && github.ref_type == 'tag'
+        if: github.ref_type == 'tag'
         with:
           path: dist
 
   deploy:
-    if: github.event_name == 'push' && github.ref_type == 'tag'
+    if: github.event_name == 'workflow_dispatch' && github.ref_type == 'tag'
     needs: build
     runs-on: ubuntu-latest
     permissions:

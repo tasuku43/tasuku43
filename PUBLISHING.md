@@ -10,7 +10,7 @@
 - `content/resume.yaml` に基本情報、職務要約、実績、職務経歴、スキルを記載する。
 - `content/portfolio.yaml` に技術記事、登壇、OSSを記載する。
 
-この2ファイルを編集して `python build.py` を実行する。生成されたルートの `resume.md` と `portfolio.md` は GitHub のプロフィールから読めるように原稿と一緒にコミットする。HTML は同じ YAML から直接生成する。各形式のテンプレートは `site/` にあり、ルートの Markdown を読み込む処理はない。
+普段は YAML だけを編集して main に反映する。ルートの `resume.md` と `portfolio.md` はリリース時に自動更新される。手元でプレビューした場合も、生成した Markdown をコミットする必要はない。HTML は同じ YAML から直接生成する。各形式のテンプレートは `site/` にある。
 
 ### 項目の書き方
 
@@ -30,7 +30,7 @@ experience:
         description: リリース基盤の運用を担当。
 ```
 
-改善前後をグラフにしたい実績には `comparison` を追加する。本文の `{before}` と `{after}` にも同じ数値を使う。
+実績の強調箇所は `**約140回**` のように囲む。改善前後をグラフにしたい実績には `comparison` を追加する。本文の `{before}` と `{after}` にも同じ数値を使う。
 
 ```yaml
 - text: ビルド時間を約{before}分から約{after}分に短縮
@@ -64,17 +64,13 @@ python3 -m venv .venv
 
 ## リリース
 
-PR と main への push ではテストと `python build.py --check` が走る。生成済み Markdown が古い場合はエラーになるため、再生成して差分をコミットする。公開するコミットを確認してから、公開日を8桁で表した `YYYYMMDD` のタグを作成し、対象タグだけを push する。
+[Actions → Release profile](https://github.com/tasuku43/tasuku43/actions/workflows/release.yml) で **Run workflow** を選び、ブランチを **main** にして実行する。PR と main への通常の push ではテストとビルドだけが走る。
 
-```sh
-git fetch origin main --tags
-git log -1 --oneline origin/main
-git tag -a 20261219 origin/main -m "Publish profile 2026-12-19"
-git push origin refs/tags/20261219
-```
+1. YAML を検証してテストを実行し、Markdown と HTML を生成する。
+2. 生成した Markdown 2ファイルのうち差分があるものだけを main にコミットする。差分がなければそのまま進む。
+3. 最終 HEAD に `YYYYMMDD.<実行番号>` のタグを付け、main とタグをまとめて push する。日付は日本時間、番号は Release profile の `GITHUB_RUN_NUMBER`。例えば実行番号が42なら `20261219.42` になる。日付が変わっても番号はリセットされない。
+4. そのタグを指定して [Profile Pages](https://github.com/tasuku43/tasuku43/actions/workflows/pages.yml) を自動で起動する。タグの YAML から再生成した Markdown とコミット内容の一致を確認し、ビルド済み HTML を Pages に公開する。
 
-同日中の再公開は `20261219.2`、`20261219.3` のように連番を付ける。既存のタグは移動しない。
-タグ名にコミットハッシュや Actions の実行番号を入れる必要はない。Actions の Summary でタグ、コミットの SHA、実行番号、再実行回数を確認できる。
-旧形式の `202612.19` や `v1.0.0` は公開対象外。存在しない日付はビルドで拒否する。
-[Profile Pages](https://github.com/tasuku43/tasuku43/actions/workflows/pages.yml) がタグのコミットをビルドし、テスト成功後に Pages へ配信する。
-GitHub Releases の作成は不要。ロールバックは公開したい過去のコミットに新しい日付タグを付けて行う。
+公開完了は **Profile Pages** の deploy ジョブで確認する。リリース後は `git pull --ff-only` で自動コミットを取り込める。タグを直接 push しても自動公開されない。
+
+実行中に main が進んだ場合は最新の main から新しくリリースする。タグ作成後に公開だけが失敗した場合は、既存のタグを移動せず、該当する Profile Pages の実行を再試行する。公開ワークフローが起動しなかった場合は `gh workflow run pages.yml --ref 20261219.42` のように作成済みのタグを指定する。

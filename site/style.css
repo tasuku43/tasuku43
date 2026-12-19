@@ -1,12 +1,14 @@
 :root {
   color-scheme: light dark;
   --bg: light-dark(#fafafa, #14171a);
-  --paper: light-dark(#fff, #202428);
-  --ink: light-dark(#1d252c, #e6eaee);
-  --muted: light-dark(#52606b, #acb6c0);
   --graphite: light-dark(#384553, #d3dee9);
-  --line: light-dark(#dadee2, #363e46);
-  --rail: light-dark(#b4bdc6, #56616c);
+  --secondary: #8299af;
+  --paper: light-dark(white, color-mix(in srgb, var(--bg) 94%, white));
+  --ink: color-mix(in srgb, var(--graphite) 13%, light-dark(#17212a, white));
+  --muted: color-mix(in srgb, var(--ink) 69%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 16%, var(--bg));
+  --rail: color-mix(in srgb, var(--graphite) 32%, var(--bg));
+  --wash: color-mix(in srgb, var(--graphite) 8%, var(--paper));
   --teal: light-dark(#00766c, #60dfca);
   --mono: ui-monospace, Menlo, monospace;
   scroll-padding-top: 80px;
@@ -48,29 +50,31 @@ nav a:hover, #theme:hover { color: var(--teal) }
   border: 1px solid var(--line); border-radius: 50%; width: 34px; height: 34px; padding: 0;
 }
 #progress { position: absolute; bottom: -1px; height: 2px; background: var(--graphite) }
-main { padding-bottom: 90px }
+main { padding-bottom: 100px }
 article { counter-reset: section }
 #portfolio { display: none }
 #portfolio:target, #portfolio:has(:target) { display: block }
 main:has(#portfolio:target, #portfolio :target) #resume { display: none }
 .hero {
-  position: relative; display: flex; flex-direction: column; justify-content: center;
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center;
   min-height: 194px; border-bottom: 1px solid var(--line); margin-bottom: 30px;
   background-image: linear-gradient(90deg, var(--bg) 40%, transparent 80%),
-                    radial-gradient(var(--rail) .75px, transparent .9px);
-  background-size: cover, 16px 16px;
+                    radial-gradient(var(--rail) .8px, transparent .9px);
+  background-size: cover, 16px 16px; background-position: right top;
 }
-.hero svg { position: absolute; right: 0; width: 47%; color: var(--graphite) }
-.hero small { font: 11px/1.5 var(--mono); letter-spacing: .12em; color: var(--muted) }
-.hero small:last-of-type { letter-spacing: .04em }
-.flow { stroke: var(--bg) }
+.hero svg { position: absolute; right: 0; top: 0; height: 100%; width: 47%; z-index: -1; color: var(--graphite) }
+.hero small { font: 11px/1.5 var(--mono); letter-spacing: .15em; color: var(--graphite) }
+.hero small:last-of-type { letter-spacing: .04em; color: var(--muted) }
+.flow { stroke: var(--secondary) }
 @media (prefers-reduced-motion: no-preference) {
   .flow { animation: drift 9s linear infinite }
+  .chart.visible i { animation: grow .65s ease-out }
+  @keyframes grow { from { transform: scaleX(0) } }
   @keyframes drift { to { stroke-dashoffset: -140 } }
 }
 h1,h2,h3,h4,p { margin: 0 }
 h1,h2,h3,h4 { line-height: 1.55 }
-h1 { font-size: clamp(32px, 4.3vw, 48px); margin: 6px 0 }
+h1 { font-size: clamp(32px, 4.3vw, 48px); margin: 6px 0 6px -.035em; letter-spacing: .01em }
 h2 { font-size: 22px; display: flex; align-items: center; gap: 14px; margin-bottom: 18px }
 h2::after { content: ""; height: 1px; background: var(--line); flex: 1 }
 h3 { font-size: 17px; margin: 26px 0 9px }
@@ -80,9 +84,11 @@ ul { margin: 6px 0; padding-left: 1.35em }
 li { margin: 7px 0 }
 li::marker { color: var(--muted) }
 blockquote { margin: 12px 0 19px; padding-left: 16px; color: var(--muted); border-left: 2px solid var(--rail); font-size: 14px }
-code { background: var(--paper); padding: 2px 4px; border-radius: 4px }
+#results strong, code { color: var(--graphite); background: var(--wash); padding: 2px 4px; border-radius: 4px }
+#results strong { font-weight: 650 }
+code { font: 13px var(--mono) }
 hr, :is(#articles,#talks) li > br { display: none }
-section { position: relative; display: flow-root; padding-bottom: 40px }
+section { position: relative; display: flow-root; padding-bottom: 44px }
 h2::before {
   counter-increment: section; content: counter(section, decimal-leading-zero);
   position: relative; display: grid; place-items: center; width: 26px; height: 26px;
@@ -93,8 +99,10 @@ h2::before {
 .body > :last-child { margin-bottom: 0 }
 :is(#info,#skills,#articles,#talks) ul { list-style: none; margin: 0; padding: 0 }
 :is(#info,#skills) .body > ul > li { display: grid; grid-template-columns: 9em 1fr }
-#info .body > ul > li { grid-template-columns: 5em 1fr }
-:is(#info,#skills) li > strong { color: var(--muted); font-weight: 500 }
+#info .body > ul > li { grid-template-columns: 5.5em 1fr }
+#info .body > ul > li:first-child { align-items: center }
+#info li > span { font-size: 18px; font-weight: 600 }
+:is(#info,#skills) li > strong { font-size: 14px; color: var(--muted); font-weight: 500 }
 #info li li { margin: 0; color: var(--muted); font-size: 13px }
 #info a { font-size: 15px; font-weight: 600 }
 #skills li { border-bottom: 1px solid var(--line); padding: 8px 0 }
@@ -102,10 +110,11 @@ h2::before {
 #skills span > span { border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px; background: var(--paper); font-size: 13px }
 .chart {
   display: grid; grid-template-columns: 5em 1fr 5em; align-items: center;
-  gap: 8px; margin: 16px 0 24px; font: 12px var(--mono); color: var(--muted);
+  gap: 6px 10px; margin: 16px 0 28px; font: 12px var(--mono); color: var(--muted);
 }
-.chart small { grid-column: 1/-1; font: 12px system-ui }
-.chart i { background: var(--graphite); height: 9px; border-radius: 3px }
+.chart span:last-child { color: var(--graphite) }
+.chart small { margin-bottom: 4px; grid-column: 1/-1; font: 12px system-ui }
+.chart i { transform-origin: left; background: var(--graphite); height: 9px; border-radius: 3px }
 .chart i:first-of-type { background: var(--rail) }
 
 /* Companies share a timeline. Each team branches from it. */
@@ -122,15 +131,17 @@ h2::before {
   background: var(--graphite); box-shadow: 0 0 0 4px var(--bg);
 }
 .role h4::before {
-  top: -10px; height: 22px; border: solid var(--rail); border-width: 0 0 2px 2px;
+  top: -10px; height: 22px; border: solid var(--secondary); border-width: 0 0 2px 2px;
   border-radius: 0 0 0 14px;
 }
 #career .body > .role { padding-left: 65px }
 .role h4::before { left: 8px; width: 29px }
 #career .body > .role::after {
-  background: var(--bg); border: 2px solid var(--graphite); left: 35px;
+  background: var(--bg); border: 2px solid var(--secondary); left: 35px;
   width: 9px; height: 9px; box-shadow: none; top: 6px;
 }
+#career .role:hover h4 { color: var(--teal) }
+#career .body > .role:not(.current):hover::after { background: var(--graphite) }
 #career .body > .current::after {
   background: var(--teal); border-color: var(--teal);
   box-shadow: 0 0 0 5px color-mix(in srgb,var(--teal) 15%,transparent), 0 0 15px var(--teal);
@@ -138,28 +149,31 @@ h2::before {
 #career p:last-child, #career ul { margin-bottom: 0 }
 #career .body > div:last-child { padding-bottom: 0 }
 
-.search:not([hidden]) { display: flex; gap: 12px; align-items: center }
+.search button { color: var(--teal); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap }
+.search:not([hidden]) { display: flex; gap: 10px; margin-bottom: 28px; align-items: center }
 .search input { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; min-width: 0; flex: 1 }
 .search output { font: 12px var(--mono); color: var(--muted) }
 :is(#articles,#talks) li { color: var(--muted); font-size: 14px; padding: 17px 0; margin: 0; border-bottom: 1px solid var(--line) }
-:is(#articles,#talks) li > a:first-child, #oss h3 a { display: block; font-size: 16px; font-weight: 600; line-height: 1.7; text-decoration: none }
-:is(#articles,#talks) li > a:hover, #oss h3 a:hover { text-decoration: underline }
-:is(#articles,#talks) li span { display: block; font-size: 13px; margin: 5px 0 }
-:is(#articles,#talks) li > a:first-child::after, #oss h3 a::after { content: " ↗"; font: 16px system-ui }
-#oss h3 a { border-top: 1px solid var(--line); padding-top: 20px; font-size: 21px }
+:is(#articles,#talks) li > a:first-child, #oss h3 a { color: var(--ink); display: block; font-size: 16px; font-weight: 600; line-height: 1.7; text-decoration: none }
+:is(#articles,#talks) li > a:hover, #oss h3 a:hover { color: var(--teal) }
+:is(#articles,#talks) li span { display: block; font-size: 12px; margin: 5px 0 }
+:is(#articles,#talks) li > a:first-child::after, #oss h3 a::after { content: " ↗"; color: var(--graphite); font: 16px system-ui }
+#oss h3 a { border-top: 1px solid var(--line); padding-top: 20px; font-size: 21px; letter-spacing: -.025em }
 
-@media (max-width: 650px) {
+@media (max-width: 760px) {
   body { font-size: 14px }
   nav { gap: 13px; height: 55px }
   nav strong { font-size: 15px }
   nav a { font-size: 13px }
-  .hero { min-height: 146px; margin-bottom: 22px }
+  .hero { min-height: 148px; margin-bottom: 22px }
   .hero small { font-size: 8px; letter-spacing: .04em }
-  .hero svg { width: 37% }
-  h1 { font-size: clamp(23px, 6vw, 32px) }
+  .hero svg { width: 40% }
+  h1 { font-size: clamp(24px, 6.5vw, 35px); letter-spacing: 0 }
   h2 { font-size: 18px; gap: 8px }
-  section { padding-bottom: 26px }
-  #info .body > ul > li { grid-template-columns: 3.7em 1fr }
+  section { padding-bottom: 24px }
+  #info li li { margin-bottom: 4px }
+  :is(#articles,#talks) li > a:first-child { font-size: 15px }
+  #info .body > ul > li { grid-template-columns: 3.8em 1fr }
   #skills .body > ul > li { display: block }
   #skills strong { display: block }
   #career .body > div { padding-left: 24px }
@@ -171,3 +185,5 @@ h2::before {
   #career ul { padding-left: 1.1em }
   .chart { grid-template-columns: 4em 1fr 4em; font-size: 11px }
 }
+
+@media (max-width: 380px) { .hero svg { width: 35% } }

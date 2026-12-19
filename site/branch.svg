@@ -5,6 +5,7 @@
     <circle cx="55" cy="108" r="6"/><circle cx="130" cy="108" r="6"/>
     <circle cx="160" cy="42" r="6"/><circle cx="246" cy="42" r="6"/>
     <circle cx="222" cy="108" r="6"/><circle cx="274" cy="165" r="6"/>
-    <circle cx="340" cy="108" r="7" fill="currentColor"/>
+    <circle cx="340" cy="108" r="17" fill="var(--rail)" stroke="none"/>
+    <circle cx="340" cy="108" r="9" fill="currentColor" stroke="none"/>
   </g>
 </svg>

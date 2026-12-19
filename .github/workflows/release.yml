@@ -1,0 +1,52 @@
+name: Release profile
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest
+      - run: python build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: profile-markdown
+          path: |
+            resume.md
+            portfolio.md
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency: profile-release
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v5
+        with:
+          name: profile-markdown
+      - name: Commit generated Markdown and tag the resulting HEAD
+        id: publish
+        run: bash .github/release.sh
+      - name: Start Pages on the released tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.publish.outputs.tag }}
+        run: gh workflow run pages.yml --ref "$TAG"

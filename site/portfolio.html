@@ -1,0 +1,56 @@
+<article id="portfolio">
+  {{ hero('02 / PORTFOLIO', 'ポートフォリオ', 'ARTICLES · TALKS · OSS') }}
+  <blockquote><p>{{ p.resumeNote | inline }}</p></blockquote>
+  {% call section('articles', '技術記事') %}
+    <div class="search" hidden>
+      <input type="search" aria-label="技術記事と登壇を検索" placeholder="技術記事・登壇を検索">
+      <output aria-live="polite"></output>
+    </div>
+    {% for group in p.articles %}
+    <h3>{{ group.category }}</h3>
+    <ul>
+      {% for item in group['items'] %}
+      <li>{{ link(item) }}<span>（{{ item.publisher }}、{{ item.date }}）</span>
+        {% if item.description is defined %}{{ item.description | inline }}{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  {% endcall %}
+  {% call section('talks', '登壇実績') %}
+    <p>{{ p.talksIntro | inline }}</p>
+    <ul>
+      {% for talk in p.talks %}
+      <li>{{ link(talk) }}
+        <span>（{{ link(talk.event) }}{% if talk.date is defined %}、{{ talk.date }}{% endif %}{% if talk.video is defined %}、{{ link(talk.video) }}{% endif %}）</span>
+        {{ talk.description | inline }}
+      </li>
+      {% endfor %}
+    </ul>
+  {% endcall %}
+  {% call section('oss', 'OSS活動') %}
+    <p>{{ p.ossIntro | inline }}</p>
+    {% for group in p.projects %}
+    <h3>{{ group.label }}</h3>
+    {% if group.intro is defined %}<p>{{ group.intro | inline }}</p>{% endif %}
+    {% for project in group['items'] %}
+    <h3>{{ link(project) }}</h3>
+    <blockquote>{{ project.tagline | replace('\n', '<br>' | safe) }}</blockquote>
+    <p>{{ project.description | inline }}</p>
+    <ul>
+      <li><strong>使用言語</strong>: {{ project.languages | join('、') }}</li>
+      {% if project.features is defined %}
+      <li><strong>主な特徴</strong>: {{ project.features | inline }}</li>
+      {% endif %}
+      {% for resource in project.get('links', []) %}
+      <li><strong>{{ resource.label }}</strong>: {{ link(resource) }}</li>
+      {% endfor %}
+    </ul>
+    {% if project.example is defined %}
+    <p>{{ project.example.note }}</p>
+    <blockquote>{{ link(project.example) }}<br>{{ project.example.description }}</blockquote>
+    {% endif %}
+    {% endfor %}
+    {% endfor %}
+  {% endcall %}
+</article>

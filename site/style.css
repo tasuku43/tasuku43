@@ -1,0 +1,173 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fafafa, #14171a);
+  --paper: light-dark(#fff, #202428);
+  --ink: light-dark(#1d252c, #e6eaee);
+  --muted: light-dark(#52606b, #acb6c0);
+  --graphite: light-dark(#384553, #d3dee9);
+  --line: light-dark(#dadee2, #363e46);
+  --rail: light-dark(#b4bdc6, #56616c);
+  --teal: light-dark(#00766c, #60dfca);
+  --mono: ui-monospace, Menlo, monospace;
+  scroll-padding-top: 80px;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font: 15px/1.95 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--teal); text-underline-offset: 4px; text-decoration-color: var(--rail) }
+a:hover { text-decoration-color: currentColor }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: color-mix(in srgb, var(--bg) 93%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+nav, main { width: min(800px, 90%); margin: auto }
+nav { display: flex; align-items: center; gap: 24px; height: 63px }
+nav strong { font-size: 17px; letter-spacing: -.05em; margin-right: auto }
+nav strong::before {
+  content: ""; display: inline-block; background: var(--graphite);
+  width: 10px; height: 10px; border-radius: 50%; margin-right: 9px;
+}
+nav a {
+  display: grid; align-items: center; height: 100%; color: var(--muted);
+  font-size: 14px; font-weight: 550; text-decoration: none;
+}
+nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px }
+nav a:hover, #theme:hover { color: var(--teal) }
+#theme {
+  font: 21px system-ui; cursor: pointer; color: inherit; background: var(--paper);
+  border: 1px solid var(--line); border-radius: 50%; width: 34px; height: 34px; padding: 0;
+}
+#progress { position: absolute; bottom: -1px; height: 2px; background: var(--graphite) }
+main { padding-bottom: 90px }
+article { counter-reset: section }
+#portfolio { display: none }
+#portfolio:target, #portfolio:has(:target) { display: block }
+main:has(#portfolio:target, #portfolio :target) #resume { display: none }
+.hero {
+  position: relative; display: flex; flex-direction: column; justify-content: center;
+  min-height: 194px; border-bottom: 1px solid var(--line); margin-bottom: 30px;
+  background-image: linear-gradient(90deg, var(--bg) 40%, transparent 80%),
+                    radial-gradient(var(--rail) .75px, transparent .9px);
+  background-size: cover, 16px 16px;
+}
+.hero svg { position: absolute; right: 0; width: 47%; color: var(--graphite) }
+.hero small { font: 11px/1.5 var(--mono); letter-spacing: .12em; color: var(--muted) }
+.hero small:last-of-type { letter-spacing: .04em }
+.flow { stroke: var(--bg) }
+@media (prefers-reduced-motion: no-preference) {
+  .flow { animation: drift 9s linear infinite }
+  @keyframes drift { to { stroke-dashoffset: -140 } }
+}
+h1,h2,h3,h4,p { margin: 0 }
+h1,h2,h3,h4 { line-height: 1.55 }
+h1 { font-size: clamp(32px, 4.3vw, 48px); margin: 6px 0 }
+h2 { font-size: 22px; display: flex; align-items: center; gap: 14px; margin-bottom: 18px }
+h2::after { content: ""; height: 1px; background: var(--line); flex: 1 }
+h3 { font-size: 17px; margin: 26px 0 9px }
+h4 { font-size: 16px }
+p { margin-bottom: 13px }
+ul { margin: 6px 0; padding-left: 1.35em }
+li { margin: 7px 0 }
+li::marker { color: var(--muted) }
+blockquote { margin: 12px 0 19px; padding-left: 16px; color: var(--muted); border-left: 2px solid var(--rail); font-size: 14px }
+code { background: var(--paper); padding: 2px 4px; border-radius: 4px }
+hr, :is(#articles,#talks) li > br { display: none }
+section { position: relative; display: flow-root; padding-bottom: 40px }
+h2::before {
+  counter-increment: section; content: counter(section, decimal-leading-zero);
+  position: relative; display: grid; place-items: center; width: 26px; height: 26px;
+  border-radius: 50%; border: 1px solid var(--rail); background: var(--paper);
+  color: var(--graphite); font: 11px var(--mono);
+}
+.body > :first-child { margin-top: 0 }
+.body > :last-child { margin-bottom: 0 }
+:is(#info,#skills,#articles,#talks) ul { list-style: none; margin: 0; padding: 0 }
+:is(#info,#skills) .body > ul > li { display: grid; grid-template-columns: 9em 1fr }
+#info .body > ul > li { grid-template-columns: 5em 1fr }
+:is(#info,#skills) li > strong { color: var(--muted); font-weight: 500 }
+#info li li { margin: 0; color: var(--muted); font-size: 13px }
+#info a { font-size: 15px; font-weight: 600 }
+#skills li { border-bottom: 1px solid var(--line); padding: 8px 0 }
+#skills li > span { display: flex; flex-wrap: wrap; gap: 5px }
+#skills span > span { border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px; background: var(--paper); font-size: 13px }
+.chart {
+  display: grid; grid-template-columns: 5em 1fr 5em; align-items: center;
+  gap: 8px; margin: 16px 0 24px; font: 12px var(--mono); color: var(--muted);
+}
+.chart small { grid-column: 1/-1; font: 12px system-ui }
+.chart i { background: var(--graphite); height: 9px; border-radius: 3px }
+.chart i:first-of-type { background: var(--rail) }
+
+/* Companies share a timeline. Each team branches from it. */
+#career .body > div { position: relative; padding: 0 0 26px 36px }
+#career h3 { margin: 0; font-size: 18px }
+.dates { display: block; color: var(--muted); font: 13px/1.7 var(--mono); margin: 5px 0 10px }
+#career .body > div::before, #career .body > div::after,
+.role h4::before { content: ""; position: absolute }
+#career .body > div:not(:last-child)::before {
+  top: 12px; bottom: -12px; width: 2px; left: 8px; background: var(--rail);
+}
+#career .body > div::after {
+  width: 12px; height: 12px; border-radius: 50%; left: 3px; top: 7px;
+  background: var(--graphite); box-shadow: 0 0 0 4px var(--bg);
+}
+.role h4::before {
+  top: -10px; height: 22px; border: solid var(--rail); border-width: 0 0 2px 2px;
+  border-radius: 0 0 0 14px;
+}
+#career .body > .role { padding-left: 65px }
+.role h4::before { left: 8px; width: 29px }
+#career .body > .role::after {
+  background: var(--bg); border: 2px solid var(--graphite); left: 35px;
+  width: 9px; height: 9px; box-shadow: none; top: 6px;
+}
+#career .body > .current::after {
+  background: var(--teal); border-color: var(--teal);
+  box-shadow: 0 0 0 5px color-mix(in srgb,var(--teal) 15%,transparent), 0 0 15px var(--teal);
+}
+#career p:last-child, #career ul { margin-bottom: 0 }
+#career .body > div:last-child { padding-bottom: 0 }
+
+.search:not([hidden]) { display: flex; gap: 12px; align-items: center }
+.search input { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; min-width: 0; flex: 1 }
+.search output { font: 12px var(--mono); color: var(--muted) }
+:is(#articles,#talks) li { color: var(--muted); font-size: 14px; padding: 17px 0; margin: 0; border-bottom: 1px solid var(--line) }
+:is(#articles,#talks) li > a:first-child, #oss h3 a { display: block; font-size: 16px; font-weight: 600; line-height: 1.7; text-decoration: none }
+:is(#articles,#talks) li > a:hover, #oss h3 a:hover { text-decoration: underline }
+:is(#articles,#talks) li span { display: block; font-size: 13px; margin: 5px 0 }
+:is(#articles,#talks) li > a:first-child::after, #oss h3 a::after { content: " ↗"; font: 16px system-ui }
+#oss h3 a { border-top: 1px solid var(--line); padding-top: 20px; font-size: 21px }
+
+@media (max-width: 650px) {
+  body { font-size: 14px }
+  nav { gap: 13px; height: 55px }
+  nav strong { font-size: 15px }
+  nav a { font-size: 13px }
+  .hero { min-height: 146px; margin-bottom: 22px }
+  .hero small { font-size: 8px; letter-spacing: .04em }
+  .hero svg { width: 37% }
+  h1 { font-size: clamp(23px, 6vw, 32px) }
+  h2 { font-size: 18px; gap: 8px }
+  section { padding-bottom: 26px }
+  #info .body > ul > li { grid-template-columns: 3.7em 1fr }
+  #skills .body > ul > li { display: block }
+  #skills strong { display: block }
+  #career .body > div { padding-left: 24px }
+  #career .body > .role { padding-left: 39px }
+  #career .body > .role::after { left: 19px }
+  .role h4::before { width: 13px }
+  #career h3 { font-size: 16px }
+  .dates { font-size: 11px }
+  #career ul { padding-left: 1.1em }
+  .chart { grid-template-columns: 4em 1fr 4em; font-size: 11px }
+}

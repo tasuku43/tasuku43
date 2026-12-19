@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ r.name }} | Resume &amp; Portfolio</title>
+  <style>{% include 'style.css' %}</style>
+</head>
+<body>
+  <header>
+    <nav aria-label="プロフィール">
+      <strong>tasuku43</strong>
+      <a href="#resume">Resume</a>
+      <a href="#portfolio">Portfolio</a>
+      <button hidden aria-label="配色を切り替える" id="theme"></button>
+    </nav>
+    <div id="progress"></div>
+  </header>
+  <main>
+    {% from 'components.html' import hero, section, link %}
+    {% include 'resume.html' %}
+    {% include 'portfolio.html' %}
+  </main>
+  <script>{% include 'site.js' %}</script>
+</body>
+</html>

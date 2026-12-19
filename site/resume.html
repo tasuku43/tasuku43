@@ -1,0 +1,77 @@
+<article id="resume">
+  {{ hero('01 / RESUME', '職務経歴書', r.englishName | upper) }}
+  {% call section('info', '基本情報') %}
+    <ul>
+      <li><strong>氏名</strong>{{ r.name }}</li>
+      <li><strong>SNS</strong>
+        <ul>
+          {% for profile in r.profiles %}
+          <li>{{ link(profile) }}{% if profile.note is defined %}（{{ profile.note }}）{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </li>
+    </ul>
+  {% endcall %}
+  {% call section('summary', '職務要約') %}
+    {% for text in r.summary %}
+    <p>{{ text | inline }}</p>
+    {% endfor %}
+  {% endcall %}
+  {% call section('results', '主な実績') %}
+    {% for group in r.achievements %}
+    <h3>{{ group.category }}</h3>
+    <ul>
+      {% for item in group['items'] %}
+      <li>{{ item | achievement | inline }}
+        {% if item.comparison is defined %}
+        {% set c = item.comparison %}
+        <span class="chart" aria-hidden="true">
+          <small>{{ c.label }}</small>
+          {% for label, value in [('改善前', c.before), ('改善後', c.after)] %}
+          <span>{{ label }}</span>
+          <i style="width:{{ (100 * value / ([c.before, c.after] | max)) | round(2) }}%"></i>
+          <span>約{{ value }}{{ c.unit }}</span>
+          {% endfor %}
+        </span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  {% endcall %}
+  {% call section('career', '職務経歴') %}
+    {% for job in r.experience %}
+    <div class="company">
+      <h3>{{ job.company }}<span class="dates">{{ job | period }}</span></h3>
+      {% if job.description is defined %}<p>{{ job.description | inline }}</p>{% endif %}
+    </div>
+    {% for role in job.get('roles', []) %}
+    <div class="role{{ ' current' if role.end is none else '' }}">
+      <h4>{{ role.team }}<span class="dates">{{ role | period }}</span></h4>
+      {% if role.description is defined %}<p>{{ role.description | inline }}</p>{% endif %}
+      {% if role.tasks is defined %}
+      <ul>
+        {% for task in role.tasks %}
+        <li>{{ task.text | inline }}
+          {% if task.details is defined %}
+          <ul>{% for detail in task.details %}<li>{{ detail | inline }}</li>{% endfor %}</ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% endfor %}
+  {% endcall %}
+  {% call section('skills', 'スキル') %}
+    <ul>
+      {% for label, values in r.skills.items() %}
+      <li><strong>{{ label }}</strong><span>{% for skill in values %}<span>{{ skill }}</span>{% endfor %}</span></li>
+      {% endfor %}
+    </ul>
+  {% endcall %}
+  {% call section('links', '公開成果物') %}
+    <p>{{ r.portfolioNote | inline }}</p>
+  {% endcall %}
+</article>

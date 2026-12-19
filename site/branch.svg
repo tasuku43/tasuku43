@@ -1,0 +1,10 @@
+<svg aria-hidden="true" viewBox="0 0 400 200" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M0 108H400 M55 108C110 108 86 42 144 42H246C297 42 279 108 340 108 M130 108C182 108 155 165 212 165H400"/>
+  <path class="flow" stroke-dasharray="8 20" d="M0 108H55C110 108 86 42 144 42H246C297 42 279 108 340 108H400"/>
+  <g fill="var(--bg)" stroke-width="4">
+    <circle cx="55" cy="108" r="6"/><circle cx="130" cy="108" r="6"/>
+    <circle cx="160" cy="42" r="6"/><circle cx="246" cy="42" r="6"/>
+    <circle cx="222" cy="108" r="6"/><circle cx="274" cy="165" r="6"/>
+    <circle cx="340" cy="108" r="7" fill="currentColor"/>
+  </g>
+</svg>

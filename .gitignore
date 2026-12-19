@@ -7,3 +7,7 @@ notes
 strategy/**
 strategy
 .idea/
+
+.venv/
+__pycache__/
+dist/

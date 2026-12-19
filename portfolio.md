@@ -1,7 +1,8 @@
+<!-- Generated from content/portfolio.yaml. Edit the YAML and run python build.py. -->
 # 📁 ポートフォリオ
 
-> [!TIP]  
-> 職務経歴やスキルの概要については [resume.md](./resume.md) にてご紹介しています。  
+> [!TIP]
+> 職務経歴やスキルの概要については [resume.md](./resume.md) にてご紹介しています。
 
 ## 📝 技術記事
 
@@ -88,14 +89,14 @@ Git worktree ベースの task workspaces as code ツール。YAML マニフェ�
 > Generate Mermaid-js class diagram from php code.  
 > This tool focuses on the relationships between classes and omits the details of class internals at this stage.
 
-PHPコードからMermaid.jsのクラス図を生成するツール。  
+PHPコードからMermaid.jsのクラス図を生成するツール。
 
-- **使用言語**: PHP  
+- **使用言語**: PHP
 - **紹介記事**: [[PHP]コードからmermaidjsのクラス図を自動生成するツールを作りました](https://zenn.dev/tasteck/articles/41e0fbd5f6888f)
 <br>
 
-このツールは、以下の外部プロジェクトのREADMEに掲載されているクラス図の生成に使用された実績があります（※当該プロジェクトの開発には関与していません）：  
-> [MyIntervals/PHP-CSS-Parser](https://github.com/MyIntervals/PHP-CSS-Parser)  
+このツールは、以下の外部プロジェクトのREADMEに掲載されているクラス図の生成に使用された実績があります（※当該プロジェクトの開発には関与していません）：
+> [MyIntervals/PHP-CSS-Parser](https://github.com/MyIntervals/PHP-CSS-Parser)
 > A Parser for CSS Files written in PHP. Allows extraction of CSS files into a data structure, manipulation of said structure and output as (optimized) CSS.
 
 <br>
@@ -104,8 +105,8 @@ PHPコードからMermaid.jsのクラス図を生成するツール。
 
 > This package builds AST of class definitions from plantuml files. This package works only with php.
 
-PlantUMLからASTを構築するライブラリ。PlantUMLからPHPコードを生成するツールの基盤として開発。  
-  
-- **使用言語**: PHP  
+PlantUMLからASTを構築するライブラリ。PlantUMLからPHPコードを生成するツールの基盤として開発。
+
+- **使用言語**: PHP
 - **紹介記事**: [[PHP]PlantUMLで定義されたクラス図からコードを自動生成するツールを作成しました](https://zenn.dev/tasteck/articles/e81cd61339dc69)
 <br><br>

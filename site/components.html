@@ -1,0 +1,19 @@
+{% macro hero(label, title, subtitle) %}
+<div class="hero">
+  <small>{{ label }}</small>
+  <h1>{{ title }}</h1>
+  <small>{{ subtitle }}</small>
+  {% include 'branch.svg' %}
+</div>
+{% endmacro %}
+
+{% macro section(id, title) %}
+<section id="{{ id }}">
+  <h2>{{ title }}</h2>
+  <div class="body">{{ caller() }}</div>
+</section>
+{% endmacro %}
+
+{% macro link(item) -%}
+<a href="{{ item.url }}">{{ item.title }}</a>
+{%- endmacro %}

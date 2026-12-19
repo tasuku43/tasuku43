@@ -18,6 +18,7 @@
 ### AI活用・開発者体験
 - [Claude Code の Bash permissions を YAML とテストで育てる cc-bash-guard を作りました](https://zenn.dev/tasteck/articles/570ea1210dd356)（Zenn、2026年4月）
 - [Claude Code の permissions を効かせるには、CLI の正規形を決めるとやりやすかった](https://zenn.dev/tasteck/articles/827af3cbe31a5b)（Zenn、2026年4月）
+- [チケット／作業場／cmuxを1:1対応させて、並行タスクを迷わない状態にするCLI「kra」](https://zenn.dev/tasteck/articles/59f56f67aa5584)（Zenn、2026年3月）
 - [Claude Code のためのコンテキスト設計で実現した Helmfile README の大量生成](https://creators-note.chatwork.com/entry/2025/12/22/000000_1)（kubell Creator's Note、2025年12月）
 
 ### PHP

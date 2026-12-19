@@ -60,7 +60,8 @@ python3 -m venv .venv
 
 1. [Settings → Pages](https://github.com/tasuku43/tasuku43/settings/pages) の Build and deployment で Source を **GitHub Actions** にする。ワークフローは同梱している。
 2. [Settings → Environments](https://github.com/tasuku43/tasuku43/settings/environments) の `github-pages` を開く。まだなければ作成する。
-3. Deployment branches and tags で **Selected branches and tags** を選び、**Tag** のルールに `[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]` と `[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].[0-9]` を個別に追加する。連番が2桁になる場合は末尾が `.[0-9][0-9]` のルールも追加する。ブランチだけに制限されているとタグからのデプロイが失敗する。公開を担当する人だけが対象タグを作成できるようにする場合は、タグの Ruleset も設定する。
+3. Deployment branches and tags で **Selected branches and tags** を選び、**Tag** のルールに `[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].[0-9]*` を追加する。Environment の `*` は数字以外にも一致するため、公開ワークフローでも日付と数字の形式を検証する。
+4. Release profile の release ジョブは `GITHUB_TOKEN` の `contents: write` で main とタグを push し、`actions: write` で Profile Pages を起動する。ブランチやタグの保護ルールを追加するときは、この処理が許可されるか確認する。
 
 ## リリース
 

@@ -1,11 +1,11 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --bg: light-dark(#fafafa, #14171a);
   --graphite: light-dark(#384553, #d3dee9);
-  --secondary: #8299af;
+  --secondary: light-dark(#64717d, #828b94);
   --paper: light-dark(white, color-mix(in srgb, var(--bg) 94%, white));
-  --ink: color-mix(in srgb, var(--graphite) 13%, light-dark(#17212a, white));
-  --muted: color-mix(in srgb, var(--ink) 69%, var(--bg));
+  --ink: light-dark(#1b262f, #ebedef);
+  --muted: light-dark(#59636c, #adb4bb);
   --line: color-mix(in srgb, var(--ink) 16%, var(--bg));
   --rail: color-mix(in srgb, var(--graphite) 32%, var(--bg));
   --wash: color-mix(in srgb, var(--graphite) 8%, var(--paper));
@@ -43,7 +43,7 @@ nav a {
   display: grid; align-items: center; height: 100%; color: var(--muted);
   font-size: 14px; font-weight: 550; text-decoration: none;
 }
-nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px }
+nav a[aria-current] { color: var(--teal); box-shadow: inset 0 -2px }
 nav a:hover, #theme:hover { color: var(--teal) }
 #theme {
   font: 21px system-ui; cursor: pointer; color: inherit; background: var(--paper);
@@ -75,7 +75,7 @@ main:has(#portfolio:target, #portfolio :target) #resume { display: none }
 h1,h2,h3,h4,p { margin: 0 }
 h1,h2,h3,h4 { line-height: 1.55 }
 h1 { font-size: clamp(32px, 4.3vw, 48px); margin: 6px 0 6px -.035em; letter-spacing: .01em }
-h2 { font-size: 22px; display: flex; align-items: center; gap: 14px; margin-bottom: 18px }
+h2 { font-size: 22px; display: flex; align-items: center; gap: 16px; margin-bottom: 18px }
 h2::after { content: ""; height: 1px; background: var(--line); flex: 1 }
 h3 { font-size: 17px; margin: 26px 0 9px }
 h4 { font-size: 16px }
@@ -88,10 +88,27 @@ blockquote { margin: 12px 0 19px; padding-left: 16px; color: var(--muted); borde
 #results strong { font-weight: 650 }
 code { font: 13px var(--mono) }
 hr, :is(#articles,#talks) li > br { display: none }
-section { position: relative; display: flow-root; padding-bottom: 44px }
+section {
+  --node: 26px;
+  --indent: 42px;
+  position: relative;
+  display: flow-root;
+  padding-bottom: 44px;
+}
+/* Join adjacent section numbers, including the space between sections. */
+section:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--node) / 2);
+  top: var(--node);
+  bottom: calc(var(--node) / -2);
+  width: 1px;
+  background: var(--rail);
+}
+.body { margin-left: var(--indent) }
 h2::before {
   counter-increment: section; content: counter(section, decimal-leading-zero);
-  position: relative; display: grid; place-items: center; width: 26px; height: 26px;
+  position: relative; display: grid; place-items: center; box-sizing: border-box; width: var(--node); height: var(--node);
   border-radius: 50%; border: 1px solid var(--rail); background: var(--paper);
   color: var(--graphite); font: 11px var(--mono);
 }
@@ -119,6 +136,17 @@ h2::before {
 
 /* Companies share a timeline. Each team branches from it. */
 #career .body > div { position: relative; padding: 0 0 26px 36px }
+#career .company:first-child h3::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--node) / 2 - var(--indent));
+  top: -10px;
+  width: calc(var(--indent) - var(--node) / 2 + 8px);
+  height: 22px;
+  border: solid var(--rail);
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 12px;
+}
 #career h3 { margin: 0; font-size: 18px }
 .dates { display: block; color: var(--muted); font: 13px/1.7 var(--mono); margin: 5px 0 10px }
 #career .body > div::before, #career .body > div::after,
@@ -144,7 +172,7 @@ h2::before {
 #career .body > .role:not(.current):hover::after { background: var(--graphite) }
 #career .body > .current::after {
   background: var(--teal); border-color: var(--teal);
-  box-shadow: 0 0 0 5px color-mix(in srgb,var(--teal) 15%,transparent), 0 0 15px var(--teal);
+  box-shadow: 0 0 0 5px color-mix(in srgb,var(--teal) 15%,transparent), 0 0 12px color-mix(in srgb,var(--teal) 50%,transparent);
 }
 #career p:last-child, #career ul { margin-bottom: 0 }
 #career .body > div:last-child { padding-bottom: 0 }
@@ -154,10 +182,10 @@ h2::before {
 .search input { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; min-width: 0; flex: 1 }
 .search output { font: 12px var(--mono); color: var(--muted) }
 :is(#articles,#talks) li { color: var(--muted); font-size: 14px; padding: 17px 0; margin: 0; border-bottom: 1px solid var(--line) }
-:is(#articles,#talks) li > a:first-child, #oss h3 a { color: var(--ink); display: block; font-size: 16px; font-weight: 600; line-height: 1.7; text-decoration: none }
-:is(#articles,#talks) li > a:hover, #oss h3 a:hover { color: var(--teal) }
+:is(#articles,#talks) li > a:first-child, #oss h3 a { color: var(--teal); display: block; font-size: 16px; font-weight: 600; line-height: 1.7; text-decoration: none }
+:is(#articles,#talks) li > a:hover, #oss h3 a:hover { text-decoration: underline }
 :is(#articles,#talks) li span { display: block; font-size: 12px; margin: 5px 0 }
-:is(#articles,#talks) li > a:first-child::after, #oss h3 a::after { content: " ↗"; color: var(--graphite); font: 16px system-ui }
+:is(#articles,#talks) li > a:first-child::after, #oss h3 a::after { content: " ↗"; color: currentColor; font: 16px system-ui }
 #oss h3 a { border-top: 1px solid var(--line); padding-top: 20px; font-size: 21px; letter-spacing: -.025em }
 
 @media (max-width: 760px) {
@@ -170,7 +198,8 @@ h2::before {
   .hero svg { width: 40% }
   h1 { font-size: clamp(24px, 6.5vw, 35px); letter-spacing: 0 }
   h2 { font-size: 18px; gap: 8px }
-  section { padding-bottom: 24px }
+  section { --node: 22px; --indent: 30px; padding-bottom: 24px }
+  h2::before { font-size: 10px }
   #info li li { margin-bottom: 4px }
   :is(#articles,#talks) li > a:first-child { font-size: 15px }
   #info .body > ul > li { grid-template-columns: 3.8em 1fr }

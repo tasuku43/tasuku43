@@ -1,10 +1,9 @@
 const theme = document.querySelector('#theme');
-const system = matchMedia('(prefers-color-scheme: dark)');
 let preference;
 try { preference = localStorage.getItem('profile-theme'); } catch {}
 
 function applyTheme() {
-  const dark = preference ? preference === 'dark' : system.matches;
+  const dark = preference !== 'light';
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
   theme.textContent = dark ? '☀' : '☾';
   theme.setAttribute('aria-label', dark ? 'ライトモードに変更' : 'ダークモードに変更');
@@ -16,7 +15,6 @@ theme.onclick = () => {
   applyTheme();
 };
 applyTheme();
-system.addEventListener('change', applyTheme);
 
 const search = document.querySelector('.search');
 const input = search.querySelector('input');

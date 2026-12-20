@@ -83,8 +83,6 @@ Git worktree ベースの task workspaces as code ツール。YAML マニフェ�
 
 ### 過去に公開したOSS
 
-現在は主に `kra` と `gion` のメンテナンスに注力しており、以下はこれまでに公開してきたOSSです。
-
 ### [tasuku43/php-mermaid-class-diagram](https://github.com/tasuku43/php-mermaid-class-diagram)
 
 > Generate Mermaid-js class diagram from php code.  

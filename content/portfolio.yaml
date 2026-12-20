@@ -151,4 +151,3 @@ projects:
     - label: 紹介記事
       title: '[PHP]PlantUMLで定義されたクラス図からコードを自動生成するツールを作成しました'
       url: https://zenn.dev/tasteck/articles/e81cd61339dc69
-  intro: 現在は主に `kra` と `gion` のメンテナンスに注力しており、以下はこれまでに公開してきたOSSです。
